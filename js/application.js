@@ -30,10 +30,16 @@ function showImageDetailForm(product, imageUrl)
 
 function loadHome()
 {
-    templateBuilder.build('home',{},'main')
+    //! So the build() method can hold four things - name, value, target, and callback. The callback here is saying
+    //! once the home.html / home page is built, do this. So instead of rolling the dice and seeing if the home page
+    //! correctly arrives BEFORE the categories do, we ensure it by making the products and categories calls wait
+    //! until the home page exists.
+    templateBuilder.build('home',{},'main', () => {
+        productService.search();
+        categoryService.getAllCategories(loadCategories);
+    })
 
-    productService.search();
-    categoryService.getAllCategories(loadCategories);
+
 }
 
 function editProfile()
