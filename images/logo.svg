@@ -5,21 +5,23 @@
       font-family: 'Helvetica Neue', Arial, sans-serif;
       font-size: 140px;
       font-weight: 700;
-      fill: #8B4513;
+      fill: #f1e6cf;
       letter-spacing: -8px;
     }
     .shop-text {
       font-family: 'Helvetica Neue', Arial, sans-serif;
       font-size: 80px;
       font-weight: 300;
-      fill: #A0522D;
+      fill: #f1e6cf;
       letter-spacing: 12px;
     }
   </style>
-  
+
+  <rect x="4" y="4" width="436" height="192" rx="14" fill="#1f4a3d" stroke="#e2b85a" stroke-width="6" />
+
   <!-- "record" text -->
-  <text x="10" y="110" class="easy-text">record</text>
+  <text x="10" y="110" class="easy-text">Needle</text>
   
   <!-- "shop" text -->
-  <text x="28" y="160" class="shop-text">shop</text>
+  <text x="110" y="170" class="shop-text">Drop</text>
 </svg>
