@@ -1,3 +1,11 @@
+/* The whole visible page is the body tag. So if I create this body, and all I do is set the background color then the
+whole page will be that color.
+*/
+body
+{
+    background-color: #f8f1e1;
+}
+
 header
 {
     display: flex;
@@ -14,6 +22,18 @@ header
     background-image: repeating-linear-gradient(to bottom, #8f4030 0 18px, #5a2a20 18px 20px);
 }
 
+/*
+In index.html we added an awning empty box. Here in main.css, .awning or dot means anything with this class.
+So anywhere we have added the awning empty box, the contents of .awning will appear.
+So within index.html, below the header, there will be a background image that is laid out to the right at height of 24px
+and it is a linear gradient - so we can set one color to go from 0 to 30px, then another color to go from 30px to 60px.
+The part that makes those two colors repeat is the repeating - so repeating-linear-gradient.
+ */
+.awning
+{
+    height: 24px;
+    background-image: repeating-linear-gradient(to right, #1f4a3d 0 30px, #f1e6cf 30px 60px);
+}
 header img
 {
     height: 100%;
@@ -148,7 +168,14 @@ main > .content-form .cart-item
 .product .price
 {
     font-weight: 900;
-    color: #9d4edd;
+    color: #1f4a3d;
+    background-color: #e2b85a;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .modal-body img
@@ -163,8 +190,8 @@ main > .content-form .cart-item
 
 .product > .add-button .btn
 {
-    background-color: #8B4513;
-    border-color: #8B4513;
+    background-color: #1f4a3d;
+    border-color: #e2b85a;
 }
 
 .visible
