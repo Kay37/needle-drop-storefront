@@ -182,11 +182,21 @@ class ShoppingCartService {
              })
     }
 
+    //? WHAT: This runs when someone clicks the green Checkout button.
+    //? HOW: It sends a POST to the /orders endpoint, and the API makes the order and clears the cart in the
+    //? database. If that works, .then empties the browser's copy of the cart, redraws the cart page and shows
+    //? a success message. If anything goes wrong, .catch shows "Checkout failed." instead. That could be an
+    //? empty cart, a login that expired, or the API being turned off.
+    //? WHY: The browser keeps its own copy of the cart, so without emptying it, the page would still show
+    //? the items they just bought.
     checkout()
     {
 
         const url = `${config.baseUrl}/orders`;
 
+        //? The {} is empty because the API doesn't need a user id or items from me. After login, axios sends the
+        //? token with every request, and the API reads the username from it to find the right cart.
+        //? That way nobody can check out someone else's cart by sending a different user id.
         axios.post(url, {})
             .then(response => {
                 this.cart = {
